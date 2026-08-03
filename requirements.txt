@@ -1,0 +1,4 @@
+aiogram==3.22.0
+aiosqlite==0.22.1
+apscheduler==3.11.2
+python-dotenv==1.2.1
