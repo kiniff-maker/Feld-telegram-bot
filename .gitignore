@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 .env
 bot.sqlite3
+_old_placeholders/
