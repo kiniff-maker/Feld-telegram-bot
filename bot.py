@@ -117,6 +117,14 @@ async def set_setting(key: str, value: str):
         await db.commit()
 
 
+def escape_markdown(text: str) -> str:
+    """Экранирует спецсимволы легаси-Markdown Telegram (_, *, `, [),
+    чтобы произвольный текст из .env/переменных не ломал парсинг разметки."""
+    for ch in ("_", "*", "`", "["):
+        text = text.replace(ch, "\\" + ch)
+    return text
+
+
 def weeks_word(n: int) -> str:
     n = abs(n) % 100
     if 11 <= n <= 14:
@@ -348,9 +356,10 @@ async def practice(cb: CallbackQuery):
 @dp.callback_query(F.data == "how_pay")
 async def how_pay(cb: CallbackQuery):
     await upsert_user(cb)
+    safe_payment_text = escape_markdown(PAYMENT_TEXT)
     txt = (
         "💳 *Оплата участия*\n\n"
-        f"{PAYMENT_TEXT}\n\n"
+        f"{safe_payment_text}\n\n"
         "Пришлите мне ([вот сюда](https://t.me/antoninasterina)) скриншот об оплате и я открою вам доступ"
     )
     kb = InlineKeyboardMarkup(inline_keyboard=[
