@@ -444,21 +444,31 @@ async def my_balance(cb: CallbackQuery):
             f"Ваш баланс: *{bal}* {weeks_word(bal)}\n"
             "Статус доступа: *АКТИВЕН ✅*"
         )
+        kb = InlineKeyboardMarkup(inline_keyboard=[
+            [
+                InlineKeyboardButton(text="5 минут в день", callback_data="five_minutes"),
+                InlineKeyboardButton(text="🗓 Занятия в группе", callback_data="schedule"),
+            ],
+            [
+                InlineKeyboardButton(text="🧾 Как оплатить", callback_data="how_pay"),
+                InlineKeyboardButton(text="ℹ️ Помощь", callback_data="help"),
+            ],
+        ])
     else:
         txt = (
             "Ваш баланс: *0*\n"
             "Оплатите участие (кнопка «Как оплатить»), чтобы получить доступ к мини-практикам"
         )
-    kb = InlineKeyboardMarkup(inline_keyboard=[
-        [
-            InlineKeyboardButton(text="5 минут в день", callback_data="five_minutes"),
-            InlineKeyboardButton(text="🗓 Занятия в группе", callback_data="schedule"),
-        ],
-        [
-            InlineKeyboardButton(text="🧾 Как оплатить", callback_data="how_pay"),
-            InlineKeyboardButton(text="ℹ️ Помощь", callback_data="help"),
-        ],
-    ])
+        kb = InlineKeyboardMarkup(inline_keyboard=[
+            [
+                InlineKeyboardButton(text="🧾 Как оплатить", callback_data="how_pay"),
+                InlineKeyboardButton(text="Что такое 5 минут в день", callback_data="five_minutes"),
+            ],
+            [
+                InlineKeyboardButton(text="🗓 Занятия в группе", callback_data="schedule"),
+                InlineKeyboardButton(text="ℹ️ Помощь", callback_data="help"),
+            ],
+        ])
     await cb.message.answer(txt, parse_mode="Markdown", reply_markup=kb)
     await cb.answer()
 
