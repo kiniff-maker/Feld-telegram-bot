@@ -818,7 +818,7 @@ async def main():
     await db_init()
     sch = setup_scheduler()
     sch.start()
-    print("Bot is running...")
+    print("Bot is running... [version: fix-payment-v2]")
     await dp.start_polling(bot)
 
 
