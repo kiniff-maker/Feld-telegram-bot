@@ -447,7 +447,7 @@ async def my_balance(cb: CallbackQuery):
     else:
         txt = (
             "Ваш баланс: *0*\n"
-            "Чтобы оплатить доступ, нажмите кнопку «Как оплатить»"
+            "Оплатите участие (кнопка «Как оплатить»), чтобы получить доступ к мини-практикам"
         )
     kb = InlineKeyboardMarkup(inline_keyboard=[
         [
