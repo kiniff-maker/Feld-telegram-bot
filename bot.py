@@ -321,7 +321,7 @@ async def five_minutes(cb: CallbackQuery):
     if bal > 0:
         # Доступ есть — сразу открываем практику, минуя промежуточный экран
         await send_weekly_practice_list(cb.from_user.id)
-        await cb.message.answer("👇", reply_markup=kb_private_menu_no_five_minutes())
+        await cb.message.answer("Хорошей практики! 🌿", reply_markup=kb_private_menu_no_five_minutes())
         await cb.answer()
         return
 
@@ -350,7 +350,7 @@ async def practice(cb: CallbackQuery):
         )
     else:
         await send_weekly_practice_list(cb.from_user.id)
-        await cb.message.answer("👇", reply_markup=kb_private_menu_no_five_minutes())
+        await cb.message.answer("Хорошей практики! 🌿", reply_markup=kb_private_menu_no_five_minutes())
     await cb.answer()
 
 @dp.callback_query(F.data == "how_pay")
@@ -465,7 +465,7 @@ async def my_balance(cb: CallbackQuery):
 
 @dp.callback_query(F.data == "back_menu")
 async def back_menu(cb: CallbackQuery):
-    await cb.message.answer("👇", reply_markup=kb_private_menu())
+    await cb.message.answer("Главное меню 🗂", reply_markup=kb_private_menu())
     await cb.answer()
 
 
